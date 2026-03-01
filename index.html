@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus FAQ AI Chatbot</title>
+
+    <!-- Core Design Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.ai">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation (Claude/Gemini Style) -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="bot-avatar bot-avatar-pulse">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <h1 class="bot-name">AdtU AI</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" id="new-chat-btn">
+                <i class="fa-solid fa-plus"></i> New Chat
+            </button>
+            <div class="nav-section">
+                <p class="nav-title">Recent</p>
+                <div class="nav-list">
+                    <!-- Placeholder recent chats -->
+                    <button class="nav-item text-only">Placement Statistics 2025...</button>
+                    <button class="nav-item text-only">Library timings update...</button>
+                </div>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="nav-item">
+                <i class="fa-solid fa-gear"></i> Settings
+            </button>
+        </div>
+    </aside>
+
+    <main class="chat-container">
+
+        <header class="chat-header">
+            <div class="model-selector">
+                <span>AdtU AI Assistant <i class="fa-solid fa-chevron-down"></i></span>
+            </div>
+            <div class="header-actions">
+                <button class="icon-button" aria-label="Clear Chat" title="Clear Conversation" id="clear-chat-btn">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="chat-window" id="chat-window">
+
+            <!-- Welcome Screen (Shown initially when chat is empty) -->
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-icon">👋</div>
+                <h2 class="welcome-title">Good <span id="time-greeting">morning</span>! How can I help you today?</h2>
+                <p class="welcome-subtitle">I'm your intelligent assistant for everything related to Assam down town
+                    University.</p>
+
+                <!-- Expanded Preloaded Suggestions Grid -->
+                <div class="suggestions-grid" id="suggestions-container">
+                    <button class="suggestion-card">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <div class="card-text">
+                            <h4>Admissions Process</h4>
+                            <p>What are the eligibility criteria and how do I apply?</p>
+                        </div>
+                    </button>
+                    <button class="suggestion-card">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <div class="card-text">
+                            <h4>Placement Stats</h4>
+                            <p>Who are the top recruiters and what is the highest package?</p>
+                        </div>
+                    </button>
+                    <button class="suggestion-card">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <div class="card-text">
+                            <h4>Hostel & Facilities</h4>
+                            <p>Tell me about campus living, dorms, and medical facilities.</p>
+                        </div>
+                    </button>
+                    <button class="suggestion-card">
+                        <i class="fa-solid fa-bus"></i>
+                        <div class="card-text">
+                            <h4>Campus Transport</h4>
+                            <p>What are the bus routes and how do I get a bus pass?</p>
+                        </div>
+                    </button>
+                    <button class="suggestion-card">
+                        <i class="fa-solid fa-book"></i>
+                        <div class="card-text">
+                            <h4>Courses & Fees</h4>
+                            <p>What programs are offered and what is the current fee structure?</p>
+                        </div>
+                    </button>
+                    <button class="suggestion-card">
+                        <i class="fa-solid fa-award"></i>
+                        <div class="card-text">
+                            <h4>Rankings & Awards</h4>
+                            <p>What are AdtU's national rankings and recent accolades?</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Typing indicator (hidden by default) -->
+        <div class="typing-indicator-container" id="typing-indicator" style="display: none;">
+            <div class="typing-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="input-container-wrapper">
+            <form class="chat-input-area" id="chat-form">
+                <div class="input-wrapper">
+                    <button type="button" class="attachment-button" aria-label="Attach file" title="Attach file (mock)">
+                        <i class="fa-solid fa-paperclip"></i>
+                    </button>
+                    <textarea id="user-input" placeholder="Ask AdtU AI anything..." rows="1" required></textarea>
+                    <button type="submit" class="send-button" aria-label="Send message" id="send-button">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+            </form>
+            <p class="disclaimer">AdtU AI is a mock assistant and can make mistakes. Check important info on adtu.in.
+            </p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
